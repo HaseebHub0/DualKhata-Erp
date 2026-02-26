@@ -1,0 +1,73 @@
+# ── Python ──────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+*.manifest
+*.spec
+
+# ── Virtual Environments ────────────────────────────────────────
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Django ──────────────────────────────────────────────────────
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+static/
+
+# ── Celery ──────────────────────────────────────────────────────
+celerybeat-schedule
+celerybeat.pid
+
+# ── Node / Frontend ─────────────────────────────────────────────
+node_modules/
+dist/
+.cache/
+*.local
+
+# ── IDE ─────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Docker ──────────────────────────────────────────────────────
+.dockerignore
+
+# ── Environment files ────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+# Keep .env.example tracked
+!.env.example
+
+# ── Coverage / testing ───────────────────────────────────────────
+.coverage
+htmlcov/
+.pytest_cache/
+coverage.xml
+*.cover

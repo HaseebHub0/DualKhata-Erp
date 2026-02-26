@@ -1,0 +1,48 @@
+# ── Core Django ──────────────────────────────────────────────
+Django==5.1.4
+djangorestframework==3.15.2
+djangorestframework-simplejwt==5.3.1
+
+# ── CORS ─────────────────────────────────────────────────────
+django-cors-headers==4.5.0
+
+# ── WebSockets / Real-time ────────────────────────────────────
+channels==4.1.0
+channels-redis==4.2.0
+daphne==4.1.2
+
+# ── Async / Celery ───────────────────────────────────────────
+celery==5.4.0
+django-celery-results==2.5.1
+django-celery-beat==2.7.0
+redis==5.2.1
+
+# ── Database ─────────────────────────────────────────────────
+psycopg2-binary==2.9.10
+
+# ── File Storage (AWS S3) ─────────────────────────────────────
+boto3==1.35.68
+django-storages==1.14.4
+Pillow==11.0.0
+
+# ── API Documentation ─────────────────────────────────────────
+drf-spectacular==0.27.2
+
+# ── Filtering ────────────────────────────────────────────────
+django-filter==24.3
+
+# ── Environment & Configuration ───────────────────────────────
+python-decouple==3.8
+
+# ── Production Server ─────────────────────────────────────────
+gunicorn==23.0.0
+whitenoise==6.8.2
+
+# ── Utilities ────────────────────────────────────────────────
+python-slugify==8.0.4
+phonenumbers==8.13.48
+openpyxl==3.1.5
+xhtml2pdf==0.2.16
+
+# ── Development only (pip install -r requirements-dev.txt) ───
+# See requirements-dev.txt

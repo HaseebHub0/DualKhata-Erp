@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            color: #333;
+            margin: 40px;
+        }
+
+        .header {
+            border-bottom: 4px solid #4F46E5;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .org-name {
+            font-size: 28px;
+            font-weight: 900;
+            color: #111;
+            text-transform: uppercase;
+        }
+
+        .report-title {
+            font-size: 18px;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .meta {
+            font-size: 10px;
+            color: #999;
+            text-align: right;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #4F46E5;
+            color: white;
+            text-align: left;
+            padding: 12px 15px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #F3F4F6;
+            font-size: 12px;
+        }
+
+        tr:nth-child(even) {
+            background: #F9FAFB;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 10px;
+            color: #AAA;
+            border-top: 1px solid #EEE;
+            padding-top: 20px;
+        }
+
+        .summary-box {
+            background: #F3F4F6;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 40px;
+        }
+
+        .summary-title {
+            font-size: 12px;
+            font-weight: bold;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <div>
+            <div class="org-name">{{ organization.name }}</div>
+            <div class="report-title">{{ title }}</div>
+        </div>
+        <div class="meta">
+            Gen Date: {{ generated_at|date:"Y-m-d H:i" }}<br>
+            Authored By: DualKhata ERP Systems
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                {% for header in headers %}
+                <th>{{ header }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+            <tr>
+                {% for key, val in row.items %}
+                <td>{{ val }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="footer">
+        Page 1 of 1 &nbsp; | &nbsp; Confidential Property of {{ organization.name }} &nbsp; | &nbsp; Powered by DualKhata
+    </div>
+</body>
+
+</html>

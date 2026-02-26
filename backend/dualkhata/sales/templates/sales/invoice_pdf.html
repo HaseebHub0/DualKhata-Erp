@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            font-size: 11pt;
+            line-height: 1.4;
+            color: #333;
+            margin: 0;
+        }
+
+        .header {
+            display: table;
+            width: 100%;
+            border-bottom: 2px solid #4F46E5;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .company-info {
+            display: table-cell;
+            vertical-align: top;
+        }
+
+        .invoice-title {
+            display: table-cell;
+            text-align: right;
+            vertical-align: top;
+        }
+
+        .org-name {
+            font-size: 20pt;
+            font-weight: bold;
+            color: #111;
+        }
+
+        .invoice-label {
+            font-size: 24pt;
+            font-weight: bold;
+            color: #4F46E5;
+            text-transform: uppercase;
+        }
+
+        .details-grid {
+            display: table;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .bill-to,
+        .invoice-meta {
+            display: table-cell;
+            width: 50%;
+            vertical-align: top;
+        }
+
+        .section-label {
+            font-size: 9pt;
+            color: #666;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        th {
+            background-color: #F9FAFB;
+            border-bottom: 1px solid #E5E7EB;
+            padding: 10px;
+            text-align: left;
+            font-size: 10pt;
+            text-transform: uppercase;
+            color: #4B5563;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #F3F4F6;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .totals-table {
+            width: 40%;
+            margin-left: auto;
+            border-collapse: collapse;
+        }
+
+        .totals-table td {
+            border: none;
+            padding: 5px 10px;
+        }
+
+        .grand-total {
+            background-color: #4F46E5;
+            color: white;
+            font-weight: bold;
+            font-size: 14pt;
+        }
+
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #E5E7EB;
+            font-size: 9pt;
+            color: #999;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 8pt;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .badge-paid {
+            background-color: #DEF7EC;
+            color: #03543F;
+        }
+
+        .badge-pending {
+            background-color: #FEF3C7;
+            color: #92400E;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <div class="company-info">
+            <div class="org-name">{{ organization.name }}</div>
+            <div>{{ organization.address|default:""|linebreaksbr }}</div>
+            {% if organization.tax_id %}<div>NTN: {{ organization.tax_id }}</div>{% endif %}
+        </div>
+        <div class="invoice-title">
+            <div class="invoice-label">Invoice</div>
+            <div style="font-weight: bold; margin-top: 5px;"># {{ invoice.invoice_number }}</div>
+            <div class="badge badge-{{ invoice.status }}">{{ invoice.get_status_display }}</div>
+        </div>
+    </div>
+
+    <div class="details-grid">
+        <div class="bill-to">
+            <div class="section-label">Bill To:</div>
+            <div style="font-weight: bold; font-size: 13pt;">{{ invoice.customer.name }}</div>
+            <div>{{ invoice.customer.address|default:""|linebreaksbr }}</div>
+            <div>Phone: {{ invoice.customer.phone }}</div>
+            {% if invoice.customer.tax_number %}<div>Tax ID: {{ invoice.customer.tax_number }}</div>{% endif %}
+        </div>
+        <div class="invoice-meta">
+            <div class="section-label">Invoice Details:</div>
+            <div style="display: table; width: 100%;">
+                <div style="display: table-row;">
+                    <div style="display: table-cell; padding-right: 20px;">Date:</div>
+                    <div style="display: table-cell; font-weight: bold;">{{ invoice.date|date:"d M Y" }}</div>
+                </div>
+                <div style="display: table-row;">
+                    <div style="display: table-cell; padding-right: 20px;">Due Date:</div>
+                    <div style="display: table-cell; font-weight: bold;">{{ invoice.due_date|date:"d M Y" }}</div>
+                </div>
+                {% if invoice.sales_order %}
+                <div style="display: table-row;">
+                    <div style="display: table-cell; padding-right: 20px;">Order #:</div>
+                    <div style="display: table-cell; font-weight: bold;">{{ invoice.sales_order.order_number }}</div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 50%;">Product / Description</th>
+                <th class="text-right">Qty</th>
+                <th class="text-right">Unit Price</th>
+                <th class="text-right">Tax (%)</th>
+                <th class="text-right">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td class="text-right">{{ item.quantity }}</td>
+                <td class="text-right">Rs. {{ item.unit_price|floatformat:2 }}</td>
+                <td class="text-right">{{ item.tax|floatformat:1 }}%</td>
+                <td class="text-right">Rs. {{ item.total|floatformat:2 }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <table class="totals-table">
+        <tr>
+            <td>Subtotal:</td>
+            <td class="text-right">Rs. {{ invoice.subtotal|floatformat:2 }}</td>
+        </tr>
+        <tr>
+            <td>Tax:</td>
+            <td class="text-right">Rs. {{ invoice.tax|floatformat:2 }}</td>
+        </tr>
+        {% if invoice.discount > 0 %}
+        <tr>
+            <td>Discount:</td>
+            <td class="text-right">- Rs. {{ invoice.discount|floatformat:2 }}</td>
+        </tr>
+        {% endif %}
+        <tr class="grand-total">
+            <td style="padding-top: 10px; padding-bottom: 10px;">Total Amount:</td>
+            <td class="text-right" style="padding-top: 10px; padding-bottom: 10px;">Rs. {{ invoice.total|floatformat:2
+                }}</td>
+        </tr>
+    </table>
+
+    <div style="margin-top: 40px;">
+        <div class="section-label">Payment Balance:</div>
+        <div style="font-size: 11pt;">
+            Paid Amount: <strong>Rs. {{ invoice.paid_amount|floatformat:2 }}</strong><br>
+            Balance Due: <strong style="color: #4F46E5;">Rs. {{ invoice.balance_due|floatformat:2 }}</strong>
+        </div>
+    </div>
+
+    <div class="footer">
+        Confidential Property of {{ organization.name }} &nbsp; | &nbsp;
+        Powered by <strong>DualKhata ERP</strong>
+    </div>
+</body>
+
+</html>

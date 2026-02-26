@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            size: A4;
+            margin: 1.5cm;
+        }
+
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            font-size: 10pt;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #4F46E5;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .org-name {
+            font-size: 18pt;
+            font-weight: bold;
+            color: #111;
+        }
+
+        .slip-title {
+            font-size: 14pt;
+            font-weight: bold;
+            color: #4F46E5;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        .info-grid {
+            display: table;
+            width: 100%;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #EEE;
+            padding-bottom: 15px;
+        }
+
+        .info-col {
+            display: table-cell;
+            width: 50%;
+            vertical-align: top;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #666;
+            width: 120px;
+            display: inline-block;
+        }
+
+        .value {
+            color: #111;
+        }
+
+        .salary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .salary-table th {
+            background-color: #F3F4F6;
+            text-align: left;
+            padding: 8px;
+            border: 1px solid #E5E7EB;
+            text-transform: uppercase;
+            font-size: 9pt;
+        }
+
+        .salary-table td {
+            padding: 8px;
+            border: 1px solid #E5E7EB;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .total-row {
+            font-weight: bold;
+            background-color: #F9FAFB;
+        }
+
+        .net-salary-box {
+            background-color: #4F46E5;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .net-amount {
+            font-size: 20pt;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 50px;
+            font-size: 8pt;
+            color: #999;
+            text-align: center;
+            border-top: 1px solid #EEE;
+            padding-top: 10px;
+        }
+
+        .signature-grid {
+            margin-top: 60px;
+            display: table;
+            width: 100%;
+        }
+
+        .signature-col {
+            display: table-cell;
+            width: 50%;
+            text-align: center;
+            padding: 0 40px;
+        }
+
+        .sig-line {
+            border-top: 1px solid #333;
+            padding-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <div class="org-name">{{ organization.name }}</div>
+        <div class="slip-title">Salary Slip - {{ slip.payroll_run.month }}/{{ slip.payroll_run.year }}</div>
+    </div>
+
+    <div class="info-grid">
+        <div class="info-col">
+            <div><span class="label">Employee ID:</span> <span class="value">{{ employee.emp_id }}</span></div>
+            <div><span class="label">Name:</span> <span class="value">{{ employee.full_name }}</span></div>
+            <div><span class="label">Designation:</span> <span class="value">{{ employee.designation.name }}</span>
+            </div>
+            <div><span class="label">Department:</span> <span class="value">{{ employee.department.name }}</span></div>
+        </div>
+        <div class="info-col">
+            <div><span class="label">Joining Date:</span> <span class="value">{{ employee.join_date }}</span></div>
+            <div><span class="label">Salary Period:</span> <span class="value">{{ slip.payroll_run.month }}/{{
+                    slip.payroll_run.year }}</span></div>
+            <div><span class="label">Bank Name:</span> <span class="value">{{ employee.bank_name|default:"N/A" }}</span>
+            </div>
+            <div><span class="label">Account #:</span> <span class="value">{{ employee.bank_account|default:"N/A"
+                    }}</span></div>
+        </div>
+    </div>
+
+    <table class="salary-table">
+        <thead>
+            <tr>
+                <th>Earnings</th>
+                <th class="text-right">Amount (Rs)</th>
+                <th>Deductions</th>
+                <th class="text-right">Amount (Rs)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Basic Salary (Calculated)</td>
+                <td class="text-right">{{ slip.basic_salary|floatformat:2 }}</td>
+                <td>-</td>
+                <td class="text-right">-</td>
+            </tr>
+            {% for ear in earnings %}
+            <tr>
+                <td>{{ ear.component.name }}</td>
+                <td class="text-right">{{ ear.amount|floatformat:2 }}</td>
+                <td>-</td>
+                <td class="text-right">-</td>
+            </tr>
+            {% endfor %}
+            {% for ded in deductions %}
+            <tr>
+                <td>-</td>
+                <td class="text-right">-</td>
+                <td>{{ ded.component.name }}</td>
+                <td class="text-right">{{ ded.amount|floatformat:2 }}</td>
+            </tr>
+            {% endfor %}
+            <tr class="total-row">
+                <td>Gross Salary</td>
+                <td class="text-right">{{ slip.gross_salary|floatformat:2 }}</td>
+                <td>Total Deductions</td>
+                <td class="text-right">{{ slip.total_deductions|floatformat:2 }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div style="margin-top: 20px;">
+        <div><strong>Attendance Summary:</strong></div>
+        <div>Total Working Days: {{ slip.working_days }} | Days Present: {{ slip.present_days }}</div>
+    </div>
+
+    <div class="net-salary-box">
+        <div>NET PAYABLE SALARY</div>
+        <div class="net-amount">Rs. {{ slip.net_salary|floatformat:2 }}</div>
+        <div style="font-size: 9pt; margin-top: 5px;">(Amount in words: {{ net_salary_words }})</div>
+    </div>
+
+    <div class="signature-grid">
+        <div class="signature-col">
+            <div class="sig-line">Employer Signature</div>
+        </div>
+        <div class="signature-col">
+            <div class="sig-line">Employee Signature</div>
+        </div>
+    </div>
+
+    <div class="footer">
+        This is a computer-generated document and does not require a physical signature.<br>
+        Powered by DualKhata ERP
+    </div>
+</body>
+
+</html>

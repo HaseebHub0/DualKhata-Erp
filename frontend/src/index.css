@@ -1,0 +1,424 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* DualKhata Brand Colors */
+    --primary: #6C47FF;
+    --accent: #00FFB2;
+    --dark: #05050F;
+    --surface: #0D0D1A;
+    --card: 0 0% 100%;
+    --text: #F0F0FF;
+    --muted: 0 0% 96.1%;
+
+    /* shadcn system tokens */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 253 100% 64%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 253 100% 70%;
+  }
+
+  /* ――――― DualKhata Theme Variables ――――― */
+  :root,
+  html.dark-theme {
+    --dk-bg: #020209;
+    --dk-bg2: #0d0d1a;
+    --dk-surface: #0f172a;
+    --dk-surface2: #1e293b;
+    --dk-border: rgba(255, 255, 255, 0.07);
+    --dk-border2: rgba(255, 255, 255, 0.12);
+    --dk-text: #f1f5f9;
+    --dk-text2: #94a3b8;
+    --dk-text3: #64748b;
+    --dk-card: #0f172a;
+    --dk-card-border: #1e293b;
+    --dk-navbar: rgba(2, 2, 9, 0.95);
+  }
+
+  html.light-theme {
+    --dk-bg: #f8fafc;
+    --dk-bg2: #f1f5f9;
+    --dk-surface: #ffffff;
+    --dk-surface2: #f8fafc;
+    --dk-border: rgba(0, 0, 0, 0.08);
+    --dk-border2: rgba(0, 0, 0, 0.14);
+    --dk-text: #0f172a;
+    --dk-text2: #475569;
+    --dk-text3: #94a3b8;
+    --dk-card: #ffffff;
+    --dk-card-border: #e2e8f0;
+    --dk-navbar: rgba(248, 250, 252, 0.97);
+  }
+
+  html {
+    @apply antialiased scroll-smooth;
+    background-color: var(--dk-bg, #020209);
+    color: var(--dk-text, #f0f0ff);
+  }
+
+  body {
+    @apply font-sans overflow-x-hidden;
+    background-color: var(--dk-bg, #020209);
+    color: var(--dk-text2, #cbd5e1);
+    font-weight: 400;
+  }
+
+  /* ――――― Landing Page: Always Light, Always White ――――― */
+  /* Locks the landing to white/light regardless of any dark theme class on <html> */
+  .dk-landing {
+    --dk-colors-bg: #ffffff;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  /* No zero-radius override on landing — components manage their own rounding */
+  /* Dashboard layout retains sharp-corner design */
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply tracking-tight;
+  }
+
+  /* Lenis smooth scroll */
+  html.lenis {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+
+  /* Splitting.js */
+  .splitting .char {
+    display: inline-block;
+    will-change: transform, opacity;
+  }
+
+  .theme {
+    --animate-ripple: ripple var(--duration, 2s) ease calc(var(--i, 0)*.2s) infinite;
+    --animate-orbit: orbit calc(var(--duration)*1s) linear infinite;
+  }
+
+  /* ─── Accessible Motion ─────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .glass-nav {
+    @apply bg-dark/60 backdrop-blur-md border-b border-soft-white/10;
+  }
+
+  .glass-card {
+    @apply backdrop-blur-lg border border-soft-white/10 transition-all duration-300;
+  }
+
+  .btn-premium {
+    @apply relative overflow-hidden px-8 py-4 font-bold transition-all duration-300 active:scale-95;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-indigo-500 to-accent animate-gradient-x;
+  }
+
+  .premium-blur {
+    @apply backdrop-blur-2xl bg-white/40 border border-white/20 shadow-2xl;
+  }
+
+  .shimmer {
+    @apply relative overflow-hidden before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_2s_infinite] before:bg-gradient-to-r before:from-transparent before:via-white/10 before:to-transparent;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-4 px-4 py-3 text-sm transition-all duration-300;
+  }
+
+  /* Beautiful Mention — glowing highlight pill for inline text */
+  .beautiful-mention {
+    position: relative;
+    display: inline-block;
+    padding: 0 0.35em;
+  }
+
+  .beautiful-mention::before {
+    content: '';
+    position: absolute;
+    inset: -2px -6px;
+    background: linear-gradient(135deg, rgba(108, 71, 255, 0.18) 0%, rgba(0, 255, 178, 0.12) 100%);
+    border: 1px solid rgba(108, 71, 255, 0.25);
+    border-radius: 8px;
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+/* ─────────────────────── Keyframes ─────────────────────── */
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes gradient-x {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes float-slow {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-6px) rotate(0.5deg);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(108, 71, 255, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(108, 71, 255, 0.5);
+  }
+}
+
+/* Magic UI – Meteor animation (via tailwindcss-animate / @theme inline) */
+@theme inline {
+  @keyframes meteor {
+    0% {
+      transform: rotate(var(--angle)) translateX(0);
+      opacity: 1;
+    }
+
+    70% {
+      opacity: 1;
+    }
+
+    100% {
+      transform: rotate(var(--angle)) translateX(-500px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes ripple {
+
+    0%,
+    100% {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    50% {
+      transform: translate(-50%, -50%) scale(0.9);
+    }
+  }
+
+  @keyframes orbit {
+    0% {
+      transform: rotate(calc(var(--angle) * 1deg)) translateY(calc(var(--radius) * 1px)) rotate(calc(var(--angle) * -1deg));
+    }
+
+    100% {
+      transform: rotate(calc(var(--angle) * 1deg + 360deg)) translateY(calc(var(--radius) * 1px)) rotate(calc((var(--angle) * -1deg) - 360deg));
+    }
+  }
+
+  /* ─── Shimmer Button Keyframes (Magic UI) ─────────────── */
+  @keyframes shimmer-slide {
+    to {
+      transform: translate(calc(100cqw - 100%), 0);
+    }
+  }
+
+  @keyframes spin-around {
+    0% {
+      transform: translateZ(0) rotate(0);
+    }
+
+    15%,
+    35% {
+      transform: translateZ(0) rotate(90deg);
+    }
+
+    65%,
+    85% {
+      transform: translateZ(0) rotate(270deg);
+    }
+
+    100% {
+      transform: translateZ(0) rotate(360deg);
+    }
+  }
+}
+
+/* ─────────────────────── Utilities ─────────────────────── */
+
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 5s ease infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-meteor {
+  animation: meteor 5s linear infinite;
+}
+
+/* Custom Hide Scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ─────────── Satisfying Button Press Animations ────────── */
+
+/* Press: scale down + brightness drop \u2014 feels "clicked" */
+.btn-press {
+  cursor: pointer;
+  transition: transform 0.08s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.08s ease,
+    filter 0.08s ease;
+  will-change: transform;
+  transform-origin: center;
+}
+
+.btn-press:active {
+  transform: scale(0.93) !important;
+  filter: brightness(0.88);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Ripple-click feedback */
+.btn-press::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.btn-press:active::after {
+  opacity: 1;
+  transition: opacity 0.05s ease;
+}
+
+/* ─── Landing Page Theme Isolation ──────────────────────────
+   The landing page ALWAYS stays white/light. The dark-theme class on <html>
+   must NOT affect .dk-landing section backgrounds or text.
+────────────────────────────────────────────────────────────── */
+html.dark-theme .dk-landing,
+html .dk-landing {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+/* Prevent dark-theme html/body background bleeding through */
+html.dark-theme body:has(.dk-landing),
+html.dark-theme .dk-landing~* {
+  background-color: #ffffff;
+}
